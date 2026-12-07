@@ -26,6 +26,10 @@ export CXXFLAGS="--sysroot=$SYSROOT \
 export CXXSTDLIB="stdc++"
 export BINDGEN_EXTRA_CLANG_ARGS="--sysroot=$SYSROOT -fuse-ld=lld --target=$CTARGET"
 
+# sqlite3
+export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+export SQLITE3_STATIC=1
+
 # libffi
 export PKG_CONFIG_SYSROOT_DIR="$SYSROOT"
 export PKG_CONFIG_PATH="$SYSROOT/usr/lib/$CTARGET/pkgconfig"
