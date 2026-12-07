@@ -196,10 +196,28 @@ Param =
 
 // Blocks
 Stmt =
-  LetStmt | ExprStmt | ReturnStmt
+  LetStmt
+| ExprStmt
+| ReturnStmt
+| BreakStmt
+| ContinueStmt
+| LoopStmt
+| WhileLoopStmt
 
 ReturnStmt =
   'return' out:Expr? ';'
+
+BreakStmt =
+  'break' label:IdentData? ';'
+
+ContinueStmt =
+  'continue' label:IdentData? ';'
+
+LoopStmt =
+  'loop' label:IdentData? body:BlockExpr
+
+WhileLoopStmt =
+  'while' label:IdentData? '(' condition:Expr ')' body:BlockExpr
 
 LetStmt =
   'let' 'mut'? name:IdentData returns:UnitTypeRef? value:LetAssignment? ';'
@@ -211,7 +229,23 @@ ExprStmt =
   Expr ';'
 
 Expr =
-  LiteralExpr | AbsolutePath | CallExpr | BlockExpr | BinaryExpr | PrefixExpr
+  LiteralExpr
+| AbsolutePath
+| CallExpr
+| BlockExpr
+| BinaryExpr
+| PrefixExpr
+| IfExpr
+
+// IfExpr
+IfExpr =
+  'if' '(' condition:Expr ')' thendo:BlockExpr elsedo:ElseBranch?
+
+ElseBranch =
+  'else' body:ElseBody
+
+ElseBody =
+  BlockExpr | IfExpr
 
 // PrefixExpr
 PrefixExpr =

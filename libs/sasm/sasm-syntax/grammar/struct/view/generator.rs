@@ -134,8 +134,16 @@ pub fn understand_sequence(
               let #name = children.is::<#nodestruct>();
             }),
             Attribute::Repeat => {
-              return Some(quote! {
+              let mut load = quote! {
                 let mut #name = children.loop_all::<#nodestruct>();
+              };
+              if next.is_none() {
+                load = quote! {
+                  let mut #name = children.loop_all_strict::<#nodestruct>();
+                };
+              }
+              return Some(quote! {
+                #load
 
                 #parname(&mut #name);
                 // Clean up the rest of the mess

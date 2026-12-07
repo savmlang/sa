@@ -47,6 +47,14 @@ pub enum SasmToken {
   Enum,
   #[token("union")]
   Union,
+  #[token("while")]
+  While,
+  #[token("loop")]
+  Loop,
+  #[token("break")]
+  Break,
+  #[token("continue")]
+  Continue,
   #[regex("@[A-Za-z][A-Za-z0-9]+")]
   Directive,
 

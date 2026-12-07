@@ -153,7 +153,24 @@ where
     &'a mut self,
   ) -> impl Iterator<Item = Result<Item>> + 'a {
     iter::from_fn(|| {
+      let token = self.it.peek()?;
+
+      if !Item::castable(token.kind()) {
+        return None;
+      }
+      let token = self.it.next()?;
+      let meta = Item::try_cast(token);
+
+      Some(meta.ok_or(AstSyntaxErrorCode::CastFailure))
+    })
+  }
+
+  pub fn loop_all_strict<'a, Item: UnifiedMetadata>(
+    &'a mut self,
+  ) -> impl Iterator<Item = Result<Item>> + 'a {
+    iter::from_fn(|| {
       let expected = const { &[Item::RAW_KIND, &[]] };
+
       let token = self.it.next()?;
 
       let range = token.text_range();
@@ -163,8 +180,8 @@ where
 
       Some(meta.ok_or(AstSyntaxErrorCode::UnexpectedElement {
         range,
-        expected,
         got,
+        expected,
       }))
     })
   }

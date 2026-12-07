@@ -67,7 +67,7 @@ pub fn understand_view(
 
             impl #name {
               pub fn understand<'a>(&self, children: &'a mut AstViewHWND<impl Iterator<Item = SyntaxElement>, #name>) -> #name_dataview<impl Iterator<Item = Result<#node_name>> + 'a> {
-                let items = children.loop_all::<#node_name>();
+                let items = children.loop_all_strict::<#node_name>();
 
                 #name_dataview {
                   items
