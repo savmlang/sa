@@ -1,5 +1,0 @@
-{
-  "rust-analyzer.linkedProjects": ["./Cargo.toml"],
-  "rust-analyzer.procMacro.enable": true,
-  "cmake.sourceDirectory": "E:/GitHub/ahqrt-asm-sa/scripts/build/win32ui"
-}
