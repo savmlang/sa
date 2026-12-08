@@ -27,6 +27,7 @@ use crate::{
   management::polyfills::{llvm::memcpy, *},
 };
 
+#[allow(dead_code)]
 static DUMMY: i32 = 1;
 
 pub struct JITMemoryManager {
