@@ -1,0 +1,14 @@
+version = 1
+
+[project]
+name = "project"
+version = ""
+description = ""
+authors = []
+platforms = []
+
+[bundle]
+type = "bin"
+mode = "cli"
+
+[dependencies]

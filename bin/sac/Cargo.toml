@@ -1,0 +1,27 @@
+[package]
+name = "sac"
+description = "The Sa Compiler for SASM"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+# CLI
+argh = "^0.1"
+dialoguer = { version = "^0.12", default-features = false }
+indicatif = { version = "^0.18", default-features = false }
+
+# Package Manager
+tokio = { version = "^1", features = ["rt", "macros"] }
+reqwest = "^0.13"
+aws-lc-rs = "^1"
+
+# Build
+rayon = "^1"
+
+# SaSM
+sasm-lexer = { path = "../../libs/sasm/sasm-lexer" }
+sasm-syntax = { path = "../../libs/sasm/sasm-syntax" }
+
+# Serialization
+serde = { version = "^1", features = ["derive"] }
+toml_edit = { version = "^0.25", features = ["serde"] }

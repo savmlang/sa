@@ -36,6 +36,7 @@ members = [
   "bin/savmruncore",
   "bin/savmrunshared",
   "bin/savmruntypes",
+  "bin/sac",
 
   # SaVM C Compatible Libraries (Future Experiments currently)
   # Dynamic Linkable AND Static Linkable
