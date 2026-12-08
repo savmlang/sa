@@ -55,12 +55,14 @@ members = [
   # - saffine (sa affinity)
   # - lmdb (our replacement for SQLite)
   "internal/saffine",
-  "internal/lmdb",
 
   # SaVM Internal Building Crates
   "savm_build",
 
-  # SAsm
+  # LMDB
+  "libs/lmdb",
+
+  # SaSM
   "libs/sasm/sasm-syntax",
   "libs/sasm/sasm-lexer",
   "libs/sasm/sasm-ast",

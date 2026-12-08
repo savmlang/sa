@@ -13,7 +13,7 @@ fn memflags(alignment: u8, width: u8) -> MemFlags {
   let mut m = MemFlags::new();
 
   if alignment.is_multiple_of(width) && alignment.is_power_of_two() {
-    m.set_aligned();
+    m.set_aligned(true);
   }
 
   m
