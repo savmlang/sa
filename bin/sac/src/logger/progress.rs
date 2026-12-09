@@ -27,19 +27,19 @@ pub fn spinner() -> ProgressBar {
 
 fn progress_style() -> ProgressStyle {
   ProgressStyle::with_template(
-    "{elapsed:>6.blue.bold} {msg} {wide_bar:.blue/cyan} {pos:>5}/{len:5}",
+    "{elapsed:>12.blue.bold} {msg} {wide_bar:.blue/cyan} {pos:>5}/{len:5}",
   )
   .else_ice("Invalid Progressbar Template")
 }
 
 fn progress_style_download() -> ProgressStyle {
   ProgressStyle::with_template(
-    "{elapsed:>6.blue.bold} {wide_bar:.green/cyan} {binary_bytes:>6}/{binary_total_bytes} {msg}",
+    "{elapsed:>12.blue.bold} {wide_bar:.green/cyan} {binary_bytes:>6}/{binary_total_bytes} {msg}",
   )
   .else_ice("Invalid Progressbar Template")
 }
 
 fn spinner_style() -> ProgressStyle {
-  ProgressStyle::with_template("{elapsed:>6.blue.bold} {spinner:.cyan} {wide_msg}")
+  ProgressStyle::with_template("{elapsed:>12.blue.bold} {spinner:.cyan} {wide_msg}")
     .else_ice("Invalid Spinner Template")
 }

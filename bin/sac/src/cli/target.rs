@@ -30,6 +30,9 @@ const TRIPLE_CHECKER: &[
       (b"x86_64", b"gnu"),
       (b"x86_64", b"musl"),
 
+      (b"i686", b"gnu"),
+      (b"i686", b"musl"),
+
       (b"aarch64", b"gnu"),
       (b"aarch64", b"musl"),
 

@@ -59,9 +59,6 @@ members = [
   # SaVM Internal Building Crates
   "savm_build",
 
-  # LMDB
-  "libs/lmdb",
-
   # SaSM
   "libs/sasm/sasm-syntax",
   "libs/sasm/sasm-lexer",

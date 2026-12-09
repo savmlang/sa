@@ -25,3 +25,4 @@ sasm-syntax = { path = "../../libs/sasm/sasm-syntax" }
 # Serialization
 serde = { version = "^1", features = ["derive"] }
 toml_edit = { version = "^0.25", features = ["serde"] }
+redb = "^5"

@@ -6,7 +6,6 @@ pub trait ErrorLogger {
   type Out;
 
   fn else_emit_error<T: Display>(self, err: T) -> Self::Out;
-
   fn else_ice<T: Display>(self, err: T) -> Self::Out;
 }
 
@@ -14,17 +13,11 @@ impl ErrorLogger for bool {
   type Out = ();
 
   fn else_emit_error<M: Display>(self, err: M) -> Self::Out {
-    if !self {
-      logger::err(err);
-      exit(1);
-    }
+    self.then_some(()).else_emit_error(err)
   }
 
   fn else_ice<T: Display>(self, err: T) -> Self::Out {
-    if !self {
-      logger::ice(err);
-      exit(1);
-    }
+    self.then_some(()).else_ice(err)
   }
 }
 
@@ -51,8 +44,9 @@ impl<T, E: Display> ErrorLogger for Result<T, E> {
 
   fn else_emit_error<M: Display>(self, err: M) -> Self::Out {
     self.unwrap_or_else(|e| {
-      logger::err(err);
       logger::debug(e);
+      logger::err(err);
+
       exit(1);
     })
   }

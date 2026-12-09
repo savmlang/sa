@@ -2,7 +2,6 @@ use dialoguer::console::style;
 use indicatif::{MultiProgress, WeakProgressBar};
 use std::{
   fmt::Display,
-  hint::cold_path,
   sync::{
     LazyLock,
     atomic::{AtomicBool, Ordering},
@@ -86,55 +85,70 @@ where
 }
 
 pub fn debug<T: Display>(m: T) {
+  if VERBOSE.load(Ordering::Relaxed) {
+    debug_inner(m);
+  }
+}
+
+#[cold]
+#[inline(never)]
+fn debug_inner<T: Display>(m: T) {
   PROGRESS.1.suspend(|| {
-    if VERBOSE.load(Ordering::Relaxed) {
-      cold_path();
-      let styled = style("   DBG").dim();
-      println!("{styled} {m}");
-    }
+    let styled = style("Debug").dim();
+    println!("{styled:>12} {m}");
+  });
+}
+
+pub fn info<T: Display>(m: T) {
+  PROGRESS.1.suspend(|| {
+    let styled = style("Info").blue().bold();
+    println!("{styled:>12} {m}");
   });
 }
 
 pub fn log<T: Display>(m: T) {
   PROGRESS.1.suspend(|| {
-    let styled = style("  INFO").blue().bold();
-    println!("{styled} {m}");
+    let styled = style("Log").green().bold();
+    println!("{styled:>12} {m}");
   });
 }
 
 pub fn done<T: Display>(m: T) {
   PROGRESS.1.suspend(|| {
-    let styled = style("  DONE").green().bold();
-    println!("{styled} {m}");
+    let styled = style("Done").green().bold();
+    println!("{styled:>12} {m}");
   });
 }
 
 pub fn build<T: Display>(m: T) {
   PROGRESS.1.suspend(|| {
-    let styled = style(" BUILD").magenta().bold();
-    println!("{styled} {m}");
+    let styled = style("Build").magenta().bold();
+    println!("{styled:>12} {m}");
   });
 }
 
 pub fn warn<T: Display>(m: T) {
   PROGRESS.1.suspend(|| {
-    let styled = style("  WARN").yellow().bold();
-    eprintln!("{styled} {m}");
+    let styled = style("Warn").yellow().bold();
+    eprintln!("{styled:>12} {m}");
   });
 }
 
 pub fn err<T: Display>(m: T) {
   PROGRESS.1.suspend(|| {
-    let styled = style("   ERR").red().bold();
-    eprintln!("{styled} {}", style(m).red());
+    let styled = style("Error").red().bold();
+    eprintln!("{styled:>12} {}", style(m).red());
   });
 }
 
 pub fn ice<T: Display>(m: T) {
   PROGRESS.1.suspend(|| {
-    let styled = style("  ICE").red().bold();
+    let styled = style("ICE").red().bold();
     eprintln!("{}", style("-------------------------------").red().bold());
-    eprintln!("{styled} {}", style("INTERNAL COMPILER ERROR").red().bold());
+    eprintln!(
+      "{styled:>12} {}",
+      style("INTERNAL COMPILER ERROR").red().bold()
+    );
     eprintln!();
     eprintln!("{}", style(m).red());
     eprintln!();

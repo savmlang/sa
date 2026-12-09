@@ -1501,14 +1501,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "lmdb"
-version = "0.1.0"
-dependencies = [
- "bindgen",
- "cc",
-]
-
-[[package]]
 name = "lock_api"
 version = "0.4.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2150,6 +2142,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "redb"
+version = "5.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef6032b210f6fbd634cb44e40f960d25b7b48f93f7e6a7d4b4e30692f5c7717c"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "redox_syscall"
 version = "0.5.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2429,6 +2430,7 @@ dependencies = [
  "dialoguer",
  "indicatif",
  "rayon",
+ "redb",
  "reqwest",
  "sasm-lexer",
  "sasm-syntax",

@@ -4,7 +4,7 @@ use argh::FromArgs;
 
 use crate::{
   logger::VERBOSE,
-  manifest::{CWD, Platform, error::ErrorLogger, process_cwd},
+  manifest::{Platform, error::ErrorLogger, process_cwd, set_cwd},
 };
 
 pub mod target;
@@ -120,7 +120,7 @@ pub fn init() {
   if cli.verbose {
     VERBOSE.store(true, Ordering::Relaxed);
   }
-  _ = CWD.set(process_cwd(&cli.path).else_emit_error("Invalid path provided"));
+  _ = set_cwd(process_cwd(&cli.path).else_emit_error("Invalid path provided"));
 
   match cli.command {
     Command::Init(init) => init::handle(init),
